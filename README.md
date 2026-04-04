@@ -1,15 +1,24 @@
 # Boss直聘每日简历Brief（Playwright版）
 
-基于 Python + Playwright 的 Boss 直聘招聘工作流 Claude Code Skill，替代 [opencli 版](https://github.com/viy1204/boss-daily-brief)。
+> **实验性项目** — Boss 直聘的反自动化机制会检测 Playwright 浏览器并触发自动登出，
+> 导致此方案目前**无法正常使用**。建议使用 [opencli 改进版](https://github.com/anyan-d-uk1/boss-daily-brief-opencli)，
+> 通过 Chrome 扩展桥接真实浏览器 + 自动刷新 Cookie 的方式实现稳定批量抓取。
 
-## 为什么用 Playwright 替代 opencli？
+基于 Python + Playwright 的 Boss 直聘招聘工作流 Claude Code Skill，尝试替代 [opencli 版](https://github.com/viy1204/boss-daily-brief)。
+
+## 已知问题
+
+Boss 直聘的安全策略能识别 Playwright 自动化浏览器，即使加了反检测伪装（UA 伪装、隐藏 webdriver 属性），
+仍会触发 `/wapi/zppassport/user/logout` 自动登出。需要更高级的反检测方案才能绕过。
+
+## 设计思路（供参考）
 
 | 对比项 | opencli 版 | Playwright 版 |
 |--------|-----------|--------------|
 | Cookie 管理 | 依赖 Chrome 扩展，频繁过期需手动刷新 | 持久化浏览器上下文，自动保存/复用/刷新 |
-| 批量稳定性 | 每拉几个就断，需人工介入 | 内置自动刷新+随机延迟，一口气拉完 |
+| 批量稳定性 | 每拉几个就断，需人工介入 | 内置自动刷新+随机延迟（理论上一口气拉完） |
 | 依赖项 | opencli + Chrome 扩展 | Python + Playwright（自带 Chromium） |
-| 反检测 | 无 | UA 伪装 + webdriver 属性隐藏 |
+| 反检测 | 无（使用真实浏览器） | UA 伪装 + webdriver 属性隐藏（不够） |
 
 ## 安装
 
